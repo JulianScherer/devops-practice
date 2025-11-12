@@ -1,0 +1,38 @@
+name: Rodar Testes (CI)
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    # ADICIONE ESTA SEÇÃO INTEIRA
+    # ------------------------------------
+    services:
+      # Nome do "serviço" (pode ser qualquer nome)
+      mongodb:
+        # A imagem Docker do banco de dados
+        image: mongo:latest
+        # Mapeia a porta do container (27017) para o host (27017)
+        ports:
+          - 27017:27017
+    # ------------------------------------
+    
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.x 
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Rodar a suíte de testes
+        run: npm test
